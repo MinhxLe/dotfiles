@@ -27,3 +27,4 @@ cask "google-chrome" unless app?("Google Chrome")
 cask "tailscale-app"
 cask "kitty"
 cask "karabiner-elements"
+cask "rectangle"            # window snapping; shortcuts in macos-defaults.sh

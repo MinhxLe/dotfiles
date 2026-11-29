@@ -49,6 +49,7 @@ cat <<'EOF'
     - Karabiner: System Settings > General > Login Items & Extensions >
       Driver Extensions (click the (i)) > enable Karabiner-DriverKit-VirtualHIDDevice;
       then Privacy & Security > Input Monitoring > enable Karabiner-Core-Service
+    - Rectangle: Privacy & Security > Accessibility > enable Rectangle
     - Tailscale: open the app and sign in
     - Open a new terminal (kitty) to load the shell config
 EOF

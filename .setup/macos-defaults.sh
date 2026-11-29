@@ -28,6 +28,23 @@ defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock autohide-delay -float 0          # show immediately
 
+# -- Rectangle (window snapping) -----------------------------------------------
+# Quit first: Rectangle overwrites its prefs on exit.
+killall Rectangle 2>/dev/null || true
+R=com.knollsoft.Rectangle
+optshift=655360   # modifierFlags: Option (524288) + Shift (131072)
+rect_key() { defaults write $R "$1" -dict keyCode -int "$2" modifierFlags -int $optshift; }
+rect_key leftHalf   4    # Opt+Shift+H
+rect_key bottomHalf 38   # Opt+Shift+J
+rect_key topHalf    40   # Opt+Shift+K
+rect_key rightHalf  37   # Opt+Shift+L
+rect_key maximize   3    # Opt+Shift+F
+defaults write $R repeatedMaximizeRestoresPrevious -bool true  # Opt+Shift+F again = restore
+defaults write $R alternateDefaultShortcuts -bool true         # skip first-run shortcut prompt
+defaults write $R launchOnLogin -bool true
+defaults write $R SUEnableAutomaticChecks -bool true
+
 # -- apply ---------------------------------------------------------------------
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
 killall Finder Dock 2>/dev/null || true
+[ -d /Applications/Rectangle.app ] && open -a Rectangle
