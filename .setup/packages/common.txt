@@ -8,7 +8,7 @@ tree-sitter-cli          # nvim-treesitter main branch
 tmux
 fzf
 ripgrep
-z
+zoxide
 htop
 jq
 less

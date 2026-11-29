@@ -1,0 +1,29 @@
+# macOS packages. Installed by ~/.setup/bootstrap-macos.sh (brew bundle).
+# CLI tools mirror .setup/packages/common.txt (Arch).
+
+# CLI
+brew "git"
+brew "gh"
+brew "neovim"
+brew "tree-sitter-cli"   # nvim-treesitter main branch
+brew "tmux"
+brew "fzf"
+brew "ripgrep"
+brew "zoxide"
+brew "jq"
+brew "just"
+brew "wget"
+brew "htop"
+brew "uv"
+
+# Eternal Terminal (`dt` alias)
+brew "et"
+
+# Apps (skip ones already installed by hand; they self-update)
+def app?(name) = File.exist?("/Applications/#{name}.app")
+cask "1password"     unless app?("1Password")
+cask "1password-cli"
+cask "google-chrome" unless app?("Google Chrome")
+cask "tailscale-app"
+cask "kitty"
+cask "karabiner-elements"

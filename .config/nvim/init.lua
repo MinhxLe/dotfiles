@@ -42,7 +42,7 @@ local g = vim.g
 
 -- TODO figure out how to modularize
 vim.g.highlightedyank_highlight_duration = 50
-vim.fn.setenv("FZF_DEFAULT_COMMAND", 'ag -g ""')
+vim.fn.setenv("FZF_DEFAULT_COMMAND", 'rg --files')
 
 vim.api.nvim_create_autocmd("CursorHold", {
   buffer = bufnr,

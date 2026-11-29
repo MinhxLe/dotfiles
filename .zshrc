@@ -10,7 +10,7 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 # plugins=(git)
-source $ZSH/oh-my-zsh.sh
+[ -f $ZSH/oh-my-zsh.sh ] && source $ZSH/oh-my-zsh.sh
 
 if command -v nvim &> /dev/null 
 then
@@ -26,16 +26,13 @@ fi
 
 # . "$HOME/.cargo/env"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+export PATH="$HOME/.local/bin:$PATH"   # claude, uv tools
 
 ### Additional Programs
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-if command -v fasd &> /dev/null
-then
-    eval "$(fasd --init auto)"
-fi
-
-[[ -r "/usr/share/z/z.sh" ]] && source /usr/share/z/z.sh
+# directory jumping: `z foo`
+command -v zoxide &> /dev/null && eval "$(zoxide init zsh)"
 
 # NVM
 # [[ -r "/usr/share/z/nvm/init-nvim.sh" ]] && source /usr/share/z/nvm/init-nvim.sh
