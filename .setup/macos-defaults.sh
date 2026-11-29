@@ -16,7 +16,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
      <key>type</key><string>standard</string></dict></dict>'
 
 # -- trackpad / mouse ----------------------------------------------------------
-defaults write -g com.apple.swipescrolldirection -bool true   # natural scrolling
+defaults write -g com.apple.swipescrolldirection -bool false  # natural scrolling off (traditional)
 
 # -- Finder --------------------------------------------------------------------
 defaults write com.apple.finder AppleShowAllFiles -bool true   # hidden files
