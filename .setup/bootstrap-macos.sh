@@ -28,6 +28,9 @@ brew bundle --file "$here/Brewfile"
 step "Hide Linux-only files"
 dots sparse-checkout set --no-cone '/*' '!/.config/i3/' '!/.config/polybar/' '!/.setup/packages/'
 
+step "macOS settings"
+"$here/macos-defaults.sh"
+
 step "oh-my-zsh"
 # clone directly: the official installer overwrites ~/.zshrc
 [ -d ~/.oh-my-zsh ] || git clone -q --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
@@ -40,8 +43,12 @@ step "Neovim plugins"
 # restore = install the versions pinned in lazy-lock.json (sync would update them)
 nvim --headless "+Lazy! restore" +qa
 
-step "Done"
-echo "    open a new terminal (kitty) to load the shell config"
-command -v tailscale >/dev/null && ! tailscale status >/dev/null 2>&1 &&
-  echo "    tailscale not logged in: open the Tailscale app"
-exit 0
+step "Done. Manual steps (macOS won't let a script do these):"
+cat <<'EOF'
+    - Log out and back in (key repeat settings)
+    - Karabiner: System Settings > General > Login Items & Extensions >
+      Driver Extensions (click the (i)) > enable Karabiner-DriverKit-VirtualHIDDevice;
+      then Privacy & Security > Input Monitoring > enable Karabiner-Core-Service
+    - Tailscale: open the app and sign in
+    - Open a new terminal (kitty) to load the shell config
+EOF
